@@ -1,0 +1,83 @@
+name: Ewaluator harness — metryki częściowe
+
+on:
+  schedule:
+    # Co 6 godzin (GitHub Actions: czas UTC, start może się opóźnić).
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evaluator-metrics
+  cancel-in-progress: false
+
+jobs:
+  evaluator:
+    name: Ewaluator — healthcheck i nadpisanie METRICS.md
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      - name: Ewaluacja harness i nadpisanie METRICS.md
+        id: eval
+        shell: sh
+        run: |
+          set -u
+          if sh -n harness/start.sh && sh -n harness/healthcheck.sh && MIN_FREE_MB=0 sh harness/healthcheck.sh >/dev/null 2>&1; then
+            result="OK"
+          else
+            result="FAIL"
+          fi
+          ts_utc=$(date -u '+%Y-%m-%d %H:%M:%S UTC')
+          ts_pl=$(TZ=Europe/Warsaw date '+%Y-%m-%d %H:%M:%S %Z')
+          cat > METRICS.md <<EOF
+          # METRICS — metryki częściowe ewaluatora
+
+          > Ten plik jest **nadpisywany przez ewaluator GitHub Actions** co 6 godzin (cron) oraz przy ręcznym uruchomieniu workflow. Wyróżniony link z README prowadzi właśnie tutaj.
+
+          ## Ostatnia ewaluacja (udowodnione w GitHub Actions)
+
+          - Znacznik czasu: $ts_pl ($ts_utc)
+          - Wynik healthcheck harness w GitHub Actions: **$result**
+          - Zdarzenie: $GITHUB_EVENT_NAME, uruchomienie #$GITHUB_RUN_NUMBER, commit $GITHUB_SHA
+          - Szczegóły uruchomienia: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+          - Zakres sprawdzenia: składnia skryptów harness oraz healthcheck w środowisku CI. Surowy output nie jest publikowany.
+
+          ## Czego ta metryka nie dowodzi
+
+          To jest metryka częściowa z GitHub Actions. Nie jest to zmierzony uptime fizycznego pendrive'a ani pełna metryka serwera.
+
+          ## Deklaracja Dawida do weryfikacji
+
+          Według deklaracji Dawida serwery na pendrive mają być online cały czas, instancje mogą się namnażać według modelu opisanego w README/SYSTEM, dodatkowo działa system na PC, a całość ma charakter inteligentny. Te twierdzenia nie są udowodnione tą metryką i wymagają osobnej weryfikacji na sprzęcie.
+
+          ## Oferta
+
+          Pakiet: **6 €** — ONLY FOR FIRST 20 developers. Odblokowanie pełnego pliku: https://checkout.revolut.com/pay/a2a33e8b-f727-4e41-a171-1216f43ce122
+
+          **32GB pendrive = better than 1TB RAM**
+          EOF
+          cat METRICS.md
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+
+      - name: Commit i push nadpisanego METRICS.md
+        shell: sh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add METRICS.md
+          if git diff --cached --quiet; then
+            echo "METRICS.md bez zmian."
+          else
+            git commit -m "Ewaluator: nadpisanie METRICS.md [skip ci]"
+            git push
+          fi
+
+      - name: Zgłoś wynik ewaluacji
+        shell: sh
+        run: |
+          echo "Wynik ewaluatora: ${{ steps.eval.outputs.result }}"
+          test "${{ steps.eval.outputs.result }}" = "OK"
