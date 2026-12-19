@@ -73,3 +73,18 @@ Eksperyment należy zatrzymać lub przenieść na właściwy dysk, jeżeli:
 - [ ] Dodać automat startu, healthchecków i rotacji logów.
 - [ ] Przetestować kopię zapasową i pełne odtworzenie na zapasowym nośniku.
 - [ ] Opublikować wyniki testów wydajności i trwałości.
+
+## Cena: 6 € — ONLY FOR FIRST 20 developers
+
+**32GB pendrive = better than 1TB RAM**
+
+Pakiet startowy kosztuje **6 €**. Pełny plik odblokowujesz przez Revolut: **[Odblokuj pełny plik — Revolut, 6 €](https://checkout.revolut.com/pay/a2a33e8b-f727-4e41-a171-1216f43ce122)**. Szczegóły: [`OFERTA.md`](OFERTA.md), system: [`SYSTEM.md`](SYSTEM.md).
+
+## Metryki częściowe — tylko to, co da się udowodnić
+
+- **Udowodnione w GitHub Actions:** workflow „Automat harness — ortogenetyczne serwery” ma 3 uruchomienia i wszystkie zakończyły się sukcesem: #1 — 19.12.2026, 15:51 CET, 12 s; #2 — 19.12.2026, 18:20 CET, 13 s; #3 — 19.12.2026, 18:20 CET, 11 s. Status i historia: [GitHub Actions](https://github.com/barbieluxybusiness-boop/serwer-z-pendrive-32gb/actions). To dowodzi działania automatu CI, a nie uptime'u fizycznego pendrive'a.
+- **Deklaracja Dawida do weryfikacji:** serwery na pendrive mają być online cały czas. To deklaracja właściciela — repozytorium nie publikuje pełnych metryk serwera ani zmierzonego uptime'u.
+
+## Licencja
+
+Licencja własnościowa: [`LICENSE`](LICENSE) — właściciel Dawid Wilczyński. Odsprzedaż licencji dozwolona wyłącznie na warunkach w pliku LICENSE; dystrybucja kodu zabroniona.
