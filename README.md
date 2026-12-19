@@ -105,3 +105,23 @@ $ ████████
 ```
 
 Pełny plik i szczegóły odblokowania za 6 €: [`OFERTA.md`](OFERTA.md) — ONLY FOR FIRST 20 developers.
+
+## Ewaluator — wyróżniony plik metryk
+
+[![Ewaluator harness — metryki częściowe](https://github.com/barbieluxybusiness-boop/serwer-z-pendrive-32gb/actions/workflows/evaluator.yml/badge.svg)](https://github.com/barbieluxybusiness-boop/serwer-z-pendrive-32gb/actions/workflows/evaluator.yml)
+
+### 📊 [`METRICS.md`](METRICS.md) — plik nadpisywany przez ewaluator
+
+Ewaluator GitHub Actions ([`.github/workflows/evaluator.yml`](.github/workflows/evaluator.yml)) działa w harmonogramie **cron co 6 godzin** (`17 */6 * * *`, czas UTC; start może się opóźnić) oraz ręcznie przez `workflow_dispatch`. Przy każdym uruchomieniu wykonuje healthcheck harness i **nadpisuje [`METRICS.md`](METRICS.md)** znacznikiem czasu oraz wynikiem. To jedyna publikowana metryka: częściowa, tylko z GitHub Actions — nie jest to zmierzony uptime fizycznego pendrive'a.
+
+## Model namnażania i system na PC — architektura / deklaracja Dawida
+
+Poniższy model jest architekturą i deklaracją Dawida do weryfikacji, a nie udowodnionym twierdzeniem:
+
+- **Serwery na pendrive:** instancja bazowa działa z nośnika USB 32 GB, z automatem startu, kontroli stanu i odzyskiwania (harness).
+- **Namnażanie instancji:** model zakłada powielanie instancji z tego samego, odtwarzalnego wzorca (konfiguracja bez sekretów + harness), tak aby kolejne egzemplarze powstawały w przewidywalny sposób, a nie przez ręczne kopiowanie stanu. Nie twierdzimy, że udowodniono nielimitowane namnażanie — limity wyznaczają sprzęt, sieć, miejsce na nośniku i trwałość flash.
+- **Dodatkowy system na PC:** obok pendrive'a przewidziany jest dodatkowy system na komputerze PC jako węzeł wspierający (np. zapasowy punkt startu/odtworzenia), przy zachowaniu zasady braku sekretów w repozytorium.
+- **Charakter inteligentny:** automat ma podejmować ograniczone, regułowe decyzje (healthcheck, restarty w limicie, raportowanie bez danych wrażliwych). Nie twierdzimy, że udowodniono inteligencję systemu w sensie AI — to deklaracja kierunku rozwoju.
+- **Platformy:** według deklaracji Dawida serwery działają na Windows, Linux, iPhone i Android; zakres na każdej platformie wymaga osobnej weryfikacji.
+
+Udowodnione pozostaje wyłącznie to, co pokazuje ewaluator i GitHub Actions w [`METRICS.md`](METRICS.md).
