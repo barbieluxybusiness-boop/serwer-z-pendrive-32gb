@@ -1,0 +1,25 @@
+# Sekrety i lokalna konfiguracja — nigdy do repozytorium
+.env
+.env.*
+!.env.example
+harness/config.env
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+secrets/
+
+# Dane lokalne, logi i kopie zapasowe
+harness/data/
+harness/logs/
+*.log
+backups/
+*.bak
+*.zip
+*.tar
+*.tar.gz
+
+# System
+.DS_Store
+Thumbs.db
