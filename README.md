@@ -15,10 +15,13 @@ The dashboard reports live hosts, remote RAM/flash, latest PAL artifact ID,
 parent hash, SHA-256, cycle timestamp, and the score formula. Remote views
 require the admin token; only a session-scoped browser token is used.
 
-On Windows, after preparing a verified USB release, double-click
-`Start-ORTEKK-OS-SI.bat` on the drive. USB insertion does not auto-execute
-programs; this is intentional, and the launcher does not bypass that OS
-security boundary.
+On Windows, after preparing a verified USB release, open Command Prompt in
+the USB drive's `Serwer32GB` folder and type `ORTEKK`; this runs the fixed
+`ORTEKK.bat` launcher, starts the loopback-only server, and opens the dashboard.
+You can also double-click `Start-ORTEKK-OS-SI.bat`. USB insertion does not
+auto-execute programs; this is intentional, and the launcher does not bypass
+that OS security boundary. In the dashboard terminal, typing `ORTEKK` displays
+the ready state and civilization tree.
 
 ## What is real today
 

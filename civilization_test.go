@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"strings"
 	"testing"
 )
 
@@ -81,6 +83,11 @@ func TestCivilizationTreeAutonomouslyGrowsWithinLimits(t *testing.T) {
 
 func TestCivilizationTerminalUsesNaturalLanguageAndORTEKK(t *testing.T) {
 	server := testCivilizationServer(t, "127.0.0.1:8080")
+	started := sendTerminalRequest(t, server, "ORTEKK", "")
+	if started.Code != http.StatusOK || !bytes.Contains(started.Body.Bytes(), []byte("ORTEKK OS SI aktywne")) {
+		t.Fatalf("bare ORTEKK trigger status = %d, body=%s", started.Code, started.Body.String())
+	}
+
 	created := sendTerminalRequest(t, server, "utwórz gałąź alpha", "")
 	if created.Code != http.StatusOK {
 		t.Fatalf("create status = %d, body=%s", created.Code, created.Body.String())
@@ -135,6 +142,27 @@ func TestCivilizationTerminalRejectsShellAndRequiresRemoteAuth(t *testing.T) {
 	shell := sendTerminalRequest(t, server, "exec rm -rf /", "test-admin-token")
 	if shell.Code != http.StatusBadRequest {
 		t.Fatalf("shell-like request status = %d, want %d", shell.Code, http.StatusBadRequest)
+	}
+}
+
+func TestORTEKKWindowsTriggerIsExplicitAndBounded(t *testing.T) {
+	launcher, err := os.ReadFile("scripts/windows/ORTEKK.bat")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.TrimSpace(string(launcher)) != `@echo off
+call "%~dp0Start-ORTEKK-OS-SI.bat"` {
+		t.Fatalf("unexpected ORTEKK launcher contents: %q", launcher)
+	}
+	preparer, err := os.ReadFile("scripts/windows/Prepare-D.ps1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(preparer), "Copy-Item -Force (Join-Path $PSScriptRoot 'ORTEKK.bat')") {
+		t.Fatal("USB preparation does not install the explicit ORTEKK command")
+	}
+	if strings.Contains(strings.ToLower(string(preparer)), "autorun.inf") {
+		t.Fatal("USB preparation must not configure autorun")
 	}
 }
 

@@ -415,6 +415,8 @@ func interpretCivilizationCommand(utterance string, civilizations []Civilization
 	switch {
 	case text == "pomoc" || text == "help":
 		return civilizationCommand{Action: "help"}, nil
+	case text == "ortekk" || text == "ortekk os si":
+		return civilizationCommand{Action: "start"}, nil
 	case text == "pokaż drzewo" || text == "pokaż gałęzie" || text == "lista gałęzi" ||
 		text == "list branches" || text == "show tree":
 		return civilizationCommand{Action: "list"}, nil
@@ -449,6 +451,8 @@ func applyCivilizationCommand(command civilizationCommand, registry *civilizatio
 	switch command.Action {
 	case "help":
 		return "Polecenia lokalne: pokaż drzewo, pokaż przepływ, stan <id>, wstrzymaj <id>, wznów <id>, utwórz gałąź <nazwa>. Każda gałąź ma własny słownik; komendy nie uruchamiają shell ani działań na hostach.", "", nil
+	case "start":
+		return fmt.Sprintf("ORTEKK OS SI aktywne. Terminal gotowy; drzewo zawiera %d cywilizacji. Wpisz „pomoc”, aby zobaczyć polecenia.", len(registry.Civilizations)), "", nil
 	case "list":
 		return fmt.Sprintf("Drzewo: %d/%d cywilizacji; %d wiadomości ORTEKK; autonomiczny wzrost ograniczony do głębokości %d.", len(registry.Civilizations), civilizationMaxCount, len(registry.Messages), civilizationMaxDepth), "", nil
 	case "flow":

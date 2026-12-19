@@ -28,11 +28,12 @@ The public repository contains only example names and placeholders.
 ## Starting from USB
 
 On Windows, run `scripts/windows/Prepare-D.ps1` to copy a verified release to
-the selected drive. Then double-click `Start-ORTEKK-OS-SI.bat` from the USB to
-start the loopback-only server and open its dashboard. Keep the drive connected
-while the server binary is running. The app deliberately does not auto-execute
-when media is inserted; do not enable legacy USB autorun or bypass Windows
-security prompts.
+the selected drive. Open Command Prompt in the USB drive's `Serwer32GB` folder
+and type `ORTEKK` (or double-click `Start-ORTEKK-OS-SI.bat`) to start the
+loopback-only server and open its dashboard. In the dashboard terminal, `ORTEKK`
+prints the ready state and tree. Keep the drive connected while the server
+binary is running. The app deliberately does not auto-execute when media is
+inserted; do not enable legacy USB autorun or bypass Windows security prompts.
 
 ## Trial boundary
 

@@ -67,4 +67,6 @@ endlocal
 "@ | Set-Content -Encoding ASCII (Join-Path $targetRoot 'Start-ORTEKK-OS-SI.bat')
 }
 
+Copy-Item -Force (Join-Path $PSScriptRoot 'ORTEKK.bat') (Join-Path $targetRoot 'ORTEKK.bat')
+
 Write-Host "Przygotowano $targetRoot" -ForegroundColor Green
