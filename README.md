@@ -88,3 +88,20 @@ Pakiet startowy kosztuje **6 €**. Pełny plik odblokowujesz przez Revolut: **[
 ## Licencja
 
 Licencja własnościowa: [`LICENSE`](LICENSE) — właściciel Dawid Wilczyński. Odsprzedaż licencji dozwolona wyłącznie na warunkach w pliku LICENSE; dystrybucja kodu zabroniona.
+
+## Terminal serwera — podgląd częściowy (zredagowany)
+
+Poniżej jest wyłącznie **zredagowany schemat podglądu terminala**, a nie prawdziwy output z pendrive'a Dawida — do fizycznego nośnika nie ma tu dostępu. Komendy i statusy są zamaskowane, a ścieżki, klucze, adresy IP i nazwy usług zostały wycięte, żeby na tej podstawie nie dało się odtworzyć kopii systemu.
+
+```text
+$ ██████████ --████████
+  [████████] status: ████████
+  [████████] ████████████████: ██ / ██
+  [████████] ██████████: [REDACTED]
+$ ██████████ ████████
+  health: ████████  uptime: [REDACTED]  services: ████████
+  [████████████████████████████████████████]
+$ ████████
+```
+
+Pełny plik i szczegóły odblokowania za 6 €: [`OFERTA.md`](OFERTA.md) — ONLY FOR FIRST 20 developers.
