@@ -49,3 +49,8 @@ Repozytorium nie zawiera sekretów. Własne hasła i tokeny trzymaj wyłącznie 
 ### Kontakt i zakup
 
 Zainteresowany zakupem za **6 €**? Odblokuj pełny plik przez [Revolut](https://checkout.revolut.com/pay/a2a33e8b-f727-4e41-a171-1216f43ce122) albo otwórz zgłoszenie w zakładce **Issues** tego repozytorium z tytułem `Zakup harness — 6 €`. Nie wysyłaj w zgłoszeniu haseł, tokenów ani kluczy.
+
+### Platformy
+
+Serwery działają na **Windows, Linux, iPhone i Android** (deklaracja Dawida — zakres działania na poszczególnych platformach do weryfikacji na sprzęcie kupującego).
+
