@@ -2,6 +2,8 @@
 
 **Mały pendrive. Wielkie ambicje. Własny system harness.**
 
+**32GB pendrive = better than 1TB RAM**
+
 To nie jest kolejny nudny katalog ze skryptami. To ortogenetyczny serwer budowany warstwa po warstwie: nośnik 32 GB, automatyczny start, kontrola stanu, bezpieczna konfiguracja i twarda zasada — **żadnych sekretów w repozytorium**.
 
 ## Własny system harness
@@ -12,8 +14,15 @@ To nie jest kolejny nudny katalog ze skryptami. To ortogenetyczny serwer budowan
 4. **Ochrona** — [`.gitignore`](.gitignore) blokuje lokalne sekrety, klucze, logi i kopie zapasowe przed przypadkowym commitem.
 5. **Automat GitHub** — workflow w `.github/workflows/harness.yml` sprawdza skrypty przy zmianach.
 
-## Sprzedaż: 5 USD
+## Metryki częściowe — tylko to, co da się udowodnić
 
-Pakiet startowy kosztuje **5 USD**. Szczegóły, zakres i kontakt: [`OFERTA.md`](OFERTA.md).
+- **Udowodnione w GitHub Actions:** workflow „Automat harness — ortogenetyczne serwery” ma 3 uruchomienia i wszystkie zakończyły się sukcesem: #1 — 19.12.2026, 15:51 CET, 12 s; #2 — 19.12.2026, 18:20 CET, 13 s; #3 — 19.12.2026, 18:20 CET, 11 s. Status i historia: [GitHub Actions](https://github.com/barbieluxybusiness-boop/serwer-z-pendrive-32gb/actions). To dowodzi działania automatu CI, a nie uptime'u fizycznego pendrive'a.
+- **Deklaracja Dawida do weryfikacji:** serwery na pendrive mają być online cały czas. To deklaracja właściciela — repozytorium nie publikuje pełnych metryk serwera ani zmierzonego uptime'u.
+
+## Sprzedaż: 6 € — ONLY FOR FIRST 20 developers
+
+Pakiet startowy kosztuje **6 €**. Pełny plik odblokowujesz przez Revolut: **[Odblokuj pełny plik — Revolut, 6 €](https://checkout.revolut.com/pay/a2a33e8b-f727-4e41-a171-1216f43ce122)**. Szczegóły, zakres i kontakt: [`OFERTA.md`](OFERTA.md).
+
+Licencja własnościowa: [`LICENSE`](LICENSE) — właściciel Dawid Wilczyński; odsprzedaż licencji dozwolona wyłącznie na warunkach w pliku LICENSE, dystrybucja kodu zabroniona.
 
 Bez fizycznego pendrive'a, bez sekretów, bez danych z niedostępnego `D:\Barbie`. Za to z pomysłem, automatem i ambicją większą niż 32 GB.
