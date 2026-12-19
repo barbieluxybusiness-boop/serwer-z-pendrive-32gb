@@ -1,0 +1,40 @@
+name: Automat harness — ortogenetyczne serwery
+
+on:
+  push:
+    paths:
+      - "harness/**"
+      - ".github/workflows/harness.yml"
+  pull_request:
+    paths:
+      - "harness/**"
+      - ".github/workflows/harness.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    name: Kontrola harness bez sekretów
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+      - name: Sprawdź składnię skryptów
+        run: |
+          sh -n harness/healthcheck.sh
+          sh -n harness/start.sh
+      - name: Uruchom kontrolę stanu i bezpieczny start
+        env:
+          MIN_FREE_MB: "0"
+        run: |
+          sh harness/healthcheck.sh
+          sh harness/start.sh
+      - name: Upewnij się, że lokalna konfiguracja nie jest w repozytorium
+        run: |
+          if git ls-files | grep -E '(^|/)(config\.env|\.env)$'; then
+            echo "BŁĄD: lokalna konfiguracja trafiła do repozytorium." >&2
+            exit 1
+          fi
+          echo "OK: brak lokalnej konfiguracji w repozytorium."
