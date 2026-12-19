@@ -26,3 +26,11 @@ Pakiet startowy kosztuje **6 €**. Pełny plik odblokowujesz przez Revolut: **[
 Licencja własnościowa: [`LICENSE`](LICENSE) — właściciel Dawid Wilczyński; odsprzedaż licencji dozwolona wyłącznie na warunkach w pliku LICENSE, dystrybucja kodu zabroniona.
 
 Bez fizycznego pendrive'a, bez sekretów, bez danych z niedostępnego `D:\Barbie`. Za to z pomysłem, automatem i ambicją większą niż 32 GB.
+
+## Ewaluator i model namnażania — architektura / deklaracja Dawida
+
+- **Ewaluator:** workflow [`.github/workflows/evaluator.yml`](.github/workflows/evaluator.yml) co 6 godzin (cron) wykonuje healthcheck harness i nadpisuje wyróżniony plik [`METRICS.md`](METRICS.md) znacznikiem czasu i wynikiem. Metryka jest częściowa i pochodzi wyłącznie z GitHub Actions.
+- **Serwery na pendrive:** instancja bazowa z nośnika USB 32 GB, automat startu, kontroli stanu i odzyskiwania.
+- **Namnażanie instancji:** model powielania z odtwarzalnego wzorca (konfiguracja bez sekretów + harness). Nie udowodniono nielimitowanego namnażania; limity: sprzęt, sieć, miejsce i trwałość flash.
+- **Dodatkowy system na PC:** węzeł wspierający obok pendrive'a, np. zapasowy punkt startu/odtworzenia, bez sekretów w repozytorium.
+- **Charakter inteligentny:** ograniczone, regułowe decyzje automatu (healthcheck, restarty w limicie, raportowanie bez danych wrażliwych). Nie udowodniono inteligencji w sensie AI — to deklaracja kierunku rozwoju.
