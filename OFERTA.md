@@ -1,14 +1,17 @@
-# Oferta — ortogenetyczny serwer na pendrive
+# Sprzedaż — ortogenetyczne serwery Dawida z własnym systemem
 
-## Cena: 5 USD
+## Cena: 5 USD. Bez skromności.
 
-Sprzedaję pakiet startowy **harness** do projektu serwera uruchamianego z pendrive'a 32 GB.
+**Mały pendrive 32 GB. Własny system harness. Automat GitHub. Wielkie ambicje.**
 
-### W pakiecie
+Sprzedaję pakiet startowy ortogenetycznego serwera na pendrive: start, kontrola stanu, bezpieczna konfiguracja i automatyczne sprawdzanie skryptów. Opis systemu: [`SYSTEM.md`](SYSTEM.md).
+
+### W pakiecie za 5 USD
 
 - pliki harness z katalogu [`harness/`](harness/),
-- przykładową, bezpieczną konfigurację bez sekretów,
-- skrypt kontroli stanu (healthcheck),
+- własny system startu i kontroli stanu,
+- automat GitHub Actions sprawdzający harness,
+- przykładową konfigurację bez sekretów,
 - instrukcję uruchomienia i zasady bezpieczeństwa.
 
 ### Czego oferta nie obejmuje
