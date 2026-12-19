@@ -1,75 +1,69 @@
-# Serwer z pendrive'a 32 GB
+# DWO · Orthogenetic Fabric
 
-Publiczny eksperyment infrastrukturalny Dawida: czy mały serwer da się sensownie uruchamiać z pendrive'a o pojemności 32 GB i utrzymywać głównie automatycznie?
+**Verify × ship. Every cycle leaves evidence.**
 
-> Status: projekt koncepcyjny. To repozytorium opisuje założenia i plan; nie twierdzi, że opisana infrastruktura jest już wdrożona produkcyjnie.
+PAL/DWO-inspired infrastructure prototype by **Dawid Wilczyński**. One portable control point; a measured fabric across explicitly enrolled hosts.
 
-## Cel
+## Live proof dashboard
 
-- Zbudować odtwarzalny, minimalny serwer startujący z nośnika USB 32 GB.
-- Ograniczyć ręczną administrację przez automat startu, kontroli stanu i odzyskiwania usług.
-- Jawnie udokumentować kompromisy, zamiast udawać, że pendrive zastępuje dysk serwerowy.
+Start locally with `make run`, then open `http://127.0.0.1:8080`. The score is a
+transparent prototype measure: 40% verified artifact integrity, 30% cycle
+continuity (96 cycles = one day), 30% progress toward 1 TB of available RAM
+across live hosts. It is **not** a storage benchmark or an industry ranking.
 
-## Dlaczego to kontrowersyjna infrastruktura
+The dashboard reports live hosts, remote RAM/flash, latest PAL artifact ID,
+parent hash, SHA-256, cycle timestamp, and the score formula. Remote views
+require the admin token; only a session-scoped browser token is used.
 
-- Pamięć flash w tanich pendrive'ach ma ograniczoną trwałość zapisów, a częste logi i aktualizacje przyspieszają jej zużycie.
-- Wydajność i opóźnienia USB mogą być niestabilne, zależnie od kontrolera, portu i obciążenia.
-- Jeden nośnik oznacza jeden punkt awarii: bez kopii poza pendrive'em utrata urządzenia może oznaczać utratę systemu i danych.
-- Mały nośnik jest łatwy do zgubienia lub kradzieży, więc szyfrowanie i minimalizacja danych są ważniejsze niż wygoda.
-- 32 GB szybko kończy się przy obrazach kontenerów, logach, aktualizacjach i kopiach zapasowych.
+On Windows, after preparing a verified USB release, double-click
+`Start-ORTEKK-OS-SI.bat` on the drive. USB insertion does not auto-execute
+programs; this is intentional, and the launcher does not bypass that OS
+security boundary.
 
-## Założenia docelowe
+## What is real today
 
-1. Minimalny system operacyjny i tylko niezbędne usługi.
-2. Rozdzielenie systemu, konfiguracji i danych tak, aby nośnik dało się odtworzyć z udokumentowanej procedury.
-3. Logi z rotacją i limitami rozmiaru; unikanie niepotrzebnych zapisów na flash.
-4. Kopie zapasowe przechowywane poza pendrive'em i okresowo testowane przez odtworzenie.
-5. Aktualizacje wykonywane świadomie, z planem wycofania, a nie bezwarunkowo przy każdym starcie.
+- Go controller and low-overhead Windows/Linux telemetry agent.
+- Authenticated heartbeats, cell inventory, live RAM/flash capacity.
+- Continuous T0/T1/T∞ evidence cycles with linked, hash-verified artifacts.
+- Signed-release verification and USB benchmark scripts.
+- A bounded, local civilization-tree simulation with autonomous growth,
+  per-branch ORTEKK vocabularies, and a natural-language terminal.
 
-## Automat
+This is a prototype. It does not turn a USB stick into RAM, dispatch arbitrary
+remote commands, run civilization processes on enrolled hosts, or yet provide
+general AI, high availability, production licensing, or payment processing.
+The civilization tree is capped at 31 logical branches and depth 4; its local
+rule interpreter only supports listing, status, pause/resume, and branch
+creation. ORTEKK throughput gains are not established; no 50% improvement is
+claimed. See [the safety boundaries](docs/architecture.md#bounded-civilization-simulation).
 
-Automat ma docelowo odpowiadać za:
+## Owner-only release signing
 
-- start usług we właściwej kolejności po uruchomieniu systemu;
-- kontrole stanu (healthchecki) i ograniczoną liczbę restartów przy awarii;
-- raportowanie błędów bez ujawniania danych wrażliwych;
-- rotację logów oraz kontrolę wolnego miejsca;
-- przygotowanie kopii zapasowej poza nośnikiem USB;
-- bezpieczne zatrzymanie usług przed wyłączeniem lub restartem.
+Only the Ed25519 private key held offline by the owner can authorize releases.
+The installer rejects binaries without a valid signature. The public verifier
+key must be pinned from a trusted owner-provided source; do not generate or
+store the private key in this repository or on the USB. Release instructions:
+[`docs/operator-guide.md`](docs/operator-guide.md).
 
-Każdy element automatu powinien być idempotentny: ponowne uruchomienie nie może psuć poprawnego stanu ani dublować danych.
+## Private by default
 
-## Bezpieczeństwo i brak sekretów
+Host inventories, topology, credentials, certificates, and production
+configuration are excluded by `.gitignore`. Keep security based on access
+controls and signatures—not obscurity. Product architecture and verifiable
+evidence remain inspectable.
 
-W tym publicznym repozytorium nie wolno umieszczać:
+## Evaluation and business model
 
-- haseł, tokenów, kluczy prywatnych ani kodów odzyskiwania;
-- plików `.env` z prawdziwymi wartościami;
-- certyfikatów prywatnych, kopii zapasowych ani baz danych;
-- danych osobowych i prywatnych adresów infrastruktury.
+Draft terms describe a seven-day evaluation followed by a paid license.
+Payment provider, price, technical enforcement, and any $5 credit request are
+not configured or submitted. No charge or external application is made by
+this repository.
 
-Sekrety mają pozostawać poza repozytorium, w menedżerze sekretów lub bezpiecznie przekazywanych zmiennych środowiskowych. Przykładowe konfiguracje mogą zawierać wyłącznie wyraźne placeholdery. Jeżeli sekret kiedykolwiek trafi do historii Gita, należy go unieważnić i zrotować — samo usunięcie pliku nie wystarczy.
+## Technical documentation
 
-## Zakres repozytorium
-
-Repozytorium jest publiczne i może zawierać notatki projektowe, sprawdzone skrypty oraz szablony konfiguracji pozbawione wartości produkcyjnych.
-
-Lokalny Kairos nie jest częścią tego repozytorium i nie jest tu publikowany.
-
-## Kryteria przerwania eksperymentu
-
-Eksperyment należy zatrzymać lub przenieść na właściwy dysk, jeżeli:
-
-- nośnik zgłasza błędy odczytu/zapisu albo system plików wymaga częstych napraw;
-- odtwarzanie z kopii zapasowej nie działa w praktyce;
-- zużycie miejsca lub zapisy flash wymykają się kontroli;
-- usługi wymagają danych, których nie wolno ryzykować na jednym pendrive'ie.
-
-## Plan
-
-- [ ] Wybrać minimalny system i sposób instalacji na 32 GB.
-- [ ] Zaprojektować układ partycji oraz szyfrowanie.
-- [ ] Opisać procedurę instalacji i odtwarzania krok po kroku.
-- [ ] Dodać automat startu, healthchecków i rotacji logów.
-- [ ] Przetestować kopię zapasową i pełne odtworzenie na zapasowym nośniku.
-- [ ] Opublikować wyniki testów wydajności i trwałości.
+- [PAL/DWO evidence loop](docs/pal.md)
+- [Cluster architecture and safety boundaries](docs/architecture.md)
+- [Public teaser scope](docs/public-teaser.md)
+- [Owner/operator guide](docs/operator-guide.md)
+- [Measured local benchmark](benchmarks/2026-12-19.md)
+- [License draft](LICENSE)

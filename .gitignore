@@ -1,0 +1,26 @@
+serwer
+*.env
+!*.env.example
+data/
+backups/
+dist/
+
+# Private host enrollment, secrets, and production topology.
+config/private/
+config/agents.json
+config/hosts*.json
+config/hosts*.yaml
+config/hosts*.yml
+config/topology*.json
+config/topology*.yaml
+config/topology*.yml
+deploy/private/
+inventory/
+terraform/*.tfvars
+terraform/*.tfstate*
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.secret

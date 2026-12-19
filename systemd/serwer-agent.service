@@ -1,0 +1,25 @@
+[Unit]
+Description=Pendrive Fabric telemetry agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=serwer
+Group=serwer
+EnvironmentFile=/etc/serwer/agent.env
+WorkingDirectory=/var/lib/serwer
+ExecStart=/opt/serwer/serwer --agent
+Restart=always
+RestartSec=5
+MemoryMax=64M
+CPUQuota=10%
+TasksMax=32
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/serwer
+
+[Install]
+WantedBy=multi-user.target
