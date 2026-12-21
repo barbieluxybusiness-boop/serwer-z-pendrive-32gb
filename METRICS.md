@@ -4,10 +4,10 @@
 
 ## Ostatnia ewaluacja (udowodnione w GitHub Actions)
 
-- Znacznik czasu: 2026-12-21 06:50:13 CET (2026-12-21 05:50:13 UTC)
+- Znacznik czasu: 2026-12-21 16:39:05 CET (2026-12-21 15:39:05 UTC)
 - Wynik healthcheck harness w GitHub Actions: **OK**
-- Zdarzenie: schedule, uruchomienie #5, commit 3dcf060faf147d5e6992c491ec30e4fecba2e8b6
-- Szczegóły uruchomienia: https://github.com/barbieluxybusiness-boop/serwer-z-pendrive-32gb/actions/runs/50738193632
+- Zdarzenie: schedule, uruchomienie #6, commit 56d9aec607cf737ebb9671f5d63a79f38c431e25
+- Szczegóły uruchomienia: https://github.com/barbieluxybusiness-boop/serwer-z-pendrive-32gb/actions/runs/50836284628
 - Zakres sprawdzenia: składnia skryptów harness oraz healthcheck w środowisku CI. Surowy output nie jest publikowany.
 
 ## Czego ta metryka nie dowodzi
