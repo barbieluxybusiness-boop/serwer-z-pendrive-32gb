@@ -4,10 +4,10 @@
 
 ## Ostatnia ewaluacja (udowodnione w GitHub Actions)
 
-- Znacznik czasu: 2026-12-31 20:56:31 CET (2026-12-31 19:56:31 UTC)
+- Znacznik czasu: 2027-01-01 08:06:28 CET (2027-01-01 07:06:28 UTC)
 - Wynik healthcheck harness w GitHub Actions: **OK**
-- Zdarzenie: schedule, uruchomienie #32, commit 888188e492f29e17758c34350be68a17520cfc79
-- Szczegóły uruchomienia: https://github.com/barbieluxybusiness-boop/serwer-z-pendrive-32gb/actions/runs/53029136743
+- Zdarzenie: schedule, uruchomienie #33, commit d0cb6cfea98c400c0fb1326a824dca367e38f192
+- Szczegóły uruchomienia: https://github.com/barbieluxybusiness-boop/serwer-z-pendrive-32gb/actions/runs/53104615671
 - Zakres sprawdzenia: składnia skryptów harness oraz healthcheck w środowisku CI. Surowy output nie jest publikowany.
 
 ## Czego ta metryka nie dowodzi
@@ -20,6 +20,6 @@ Według deklaracji Dawida serwery na pendrive mają być online cały czas, inst
 
 ## Oferta
 
-Pakiet: **6 €** — ONLY FOR FIRST 20 developers. Kontakt mailowy: [`KONTAKT.md`](KONTAKT.md). Czekam na wiadomości od Was.
+Pakiet: **6 €** — ONLY FOR FIRST 20 developers. Kontakt mailowy: KONTAKT.md. Czekam na wiadomości od Was.
 
 **32GB pendrive = better than 1TB RAM**
