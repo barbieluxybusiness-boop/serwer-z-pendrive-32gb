@@ -18,9 +18,11 @@ Sprzedaję pakiet startowy ortogenetycznego serwera na pendrive: start, kontrola
 
 ### Odblokowanie pełnego pliku — ONLY FOR FIRST 20 developers
 
-Pełny plik odblokowujesz płatnością **6 €** przez Revolut:
+Pełny plik nie idzie już przez Revolut. Kontakt mailowy jest w [`KONTAKT.md`](KONTAKT.md). Czekam na wiadomości od Was.
 
-**[Odblokuj pełny plik — Revolut, 6 €](https://checkout.revolut.com/pay/a2a33e8b-f727-4e41-a171-1216f43ce122)**
+<p>
+<span>barbie</span><span>&#8203;</span><span>luxy</span><span>.</span><span>&#8203;</span><span>business</span><span>&#64;</span><span>&#8203;</span><span>gmail</span><span>.</span><span>com</span>
+</p>
 
 **ONLY FOR FIRST 20 developers** — ta cena i odblokowanie dotyczą pierwszych 20 developerów.
 
@@ -48,7 +50,7 @@ Repozytorium nie zawiera sekretów. Własne hasła i tokeny trzymaj wyłącznie 
 
 ### Kontakt i zakup
 
-Zainteresowany zakupem za **6 €**? Odblokuj pełny plik przez [Revolut](https://checkout.revolut.com/pay/a2a33e8b-f727-4e41-a171-1216f43ce122) albo otwórz zgłoszenie w zakładce **Issues** tego repozytorium z tytułem `Zakup harness — 6 €`. Nie wysyłaj w zgłoszeniu haseł, tokenów ani kluczy.
+Zainteresowany pakietem za **6 €**? Napisz na adres z [`KONTAKT.md`](KONTAKT.md). Czekam na wiadomości od Was. Możesz też otworzyć zgłoszenie w zakładce **Issues** z tytułem `Zakup harness — 6 €`. Nie wysyłaj w zgłoszeniu haseł, tokenów ani kluczy.
 
 ### Platformy
 

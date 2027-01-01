@@ -21,7 +21,7 @@ To nie jest kolejny nudny katalog ze skryptami. To ortogenetyczny serwer budowan
 
 ## Sprzedaż: 6 € — ONLY FOR FIRST 20 developers
 
-Pakiet startowy kosztuje **6 €**. Pełny plik odblokowujesz przez Revolut: **[Odblokuj pełny plik — Revolut, 6 €](https://checkout.revolut.com/pay/a2a33e8b-f727-4e41-a171-1216f43ce122)**. Szczegóły, zakres i kontakt: [`OFERTA.md`](OFERTA.md).
+Pakiet startowy kosztuje **6 €**. Kontakt mailowy zamiast Revolut: [`KONTAKT.md`](KONTAKT.md). Czekam na wiadomości od Was. Szczegóły i zakres: [`OFERTA.md`](OFERTA.md).
 
 Licencja własnościowa: [`LICENSE`](LICENSE) — właściciel Dawid Wilczyński; odsprzedaż licencji dozwolona wyłącznie na warunkach w pliku LICENSE, dystrybucja kodu zabroniona.
 

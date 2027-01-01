@@ -78,7 +78,13 @@ Eksperyment należy zatrzymać lub przenieść na właściwy dysk, jeżeli:
 
 **32GB pendrive = better than 1TB RAM**
 
-Pakiet startowy kosztuje **6 €**. Pełny plik odblokowujesz przez Revolut: **[Odblokuj pełny plik — Revolut, 6 €](https://checkout.revolut.com/pay/a2a33e8b-f727-4e41-a171-1216f43ce122)**. Szczegóły: [`OFERTA.md`](OFERTA.md), system: [`SYSTEM.md`](SYSTEM.md).
+Pakiet startowy kosztuje **6 €**. Zamiast płatności Revolut jest kontakt mailowy. Czekam na wiadomości od Was. Adres: [`KONTAKT.md`](KONTAKT.md). Szczegóły: [`OFERTA.md`](OFERTA.md), system: [`SYSTEM.md`](SYSTEM.md).
+
+## Sprężenie flash — deklaracja Dawida
+
+Sprężyłem flash równo 40 tysięcy razy. Wszystko zajmuje niecałe 97 MB, razem z plikami, które miałyby 15, nie mówiąc o GPU.
+
+To deklaracja właściciela. Ten publiczny klon nie dokłada osobnego pomiaru tych liczb.
 
 ## Metryki częściowe — tylko to, co da się udowodnić
 

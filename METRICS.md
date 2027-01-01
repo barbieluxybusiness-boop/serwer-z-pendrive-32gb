@@ -20,6 +20,6 @@ Według deklaracji Dawida serwery na pendrive mają być online cały czas, inst
 
 ## Oferta
 
-Pakiet: **6 €** — ONLY FOR FIRST 20 developers. Odblokowanie pełnego pliku: https://checkout.revolut.com/pay/a2a33e8b-f727-4e41-a171-1216f43ce122
+Pakiet: **6 €** — ONLY FOR FIRST 20 developers. Kontakt mailowy: [`KONTAKT.md`](KONTAKT.md). Czekam na wiadomości od Was.
 
 **32GB pendrive = better than 1TB RAM**
